@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendLowStockNotification;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -63,9 +64,10 @@ class CheckoutController extends Controller
                 $product->decrement('stock_quantity', $cartItem->quantity);
 
                 // Check if stock is now at low stock threshold (1 or less)
-                if ($product->fresh()->stock_quantity <= 1) {
-                    // TODO: Dispatch low stock notification job
-                    // This will be implemented in the next step
+                $updatedProduct = $product->fresh();
+                if ($updatedProduct->stock_quantity <= 1) {
+                    // Dispatch low stock notification job
+                    SendLowStockNotification::dispatch($updatedProduct);
                 }
             }
 
