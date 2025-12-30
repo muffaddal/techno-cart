@@ -5,6 +5,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -43,6 +44,10 @@ Route::middleware('auth')->group(function () {
     // Admin routes for testing jobs
     Route::post('/admin/send-daily-sales-report', [DashboardController::class, 'sendDailySalesReport'])->name('admin.send-daily-sales-report');
     Route::post('/admin/send-low-stock-notification', [DashboardController::class, 'sendLowStockNotification'])->name('admin.send-low-stock-notification');
+    
+    // Admin routes for user management
+    Route::get('/admin/users', [UserController::class, 'index'])->name('admin.users.index');
+    Route::get('/admin/users/{user}', [UserController::class, 'show'])->name('admin.users.show');
 });
 
 require __DIR__.'/auth.php';
