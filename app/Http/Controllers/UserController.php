@@ -51,7 +51,6 @@ class UserController extends Controller
         
         // Get user's cart activity log
         $cartActivities = $user->cartActivities()
-            ->with('product')
             ->orderBy('created_at', 'desc')
             ->take(50)
             ->get();

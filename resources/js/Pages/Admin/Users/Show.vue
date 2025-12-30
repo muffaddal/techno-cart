@@ -215,7 +215,7 @@ const getActionIcon = (action) => {
                                         <div>
                                             <p class="text-sm font-medium text-gray-900">
                                                 <span class="capitalize">{{ activity.action }}</span> 
-                                                <span class="text-indigo-600">{{ activity.product.name }}</span>
+                                                <span class="text-indigo-600">{{ activity.product_name }}</span>
                                             </p>
                                             <p class="text-xs text-gray-500 mt-1">
                                                 <span v-if="activity.action === 'added'">

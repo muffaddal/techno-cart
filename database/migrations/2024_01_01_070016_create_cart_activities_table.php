@@ -13,12 +13,27 @@ return new class extends Migration
     {
         Schema::create('cart_activities', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('product_id')->nullable();
+            $table->string('product_name'); // Store product name in case product is deleted
             $table->string('action'); // 'added', 'updated', 'removed'
             $table->integer('quantity')->nullable();
             $table->integer('previous_quantity')->nullable();
             $table->timestamps();
+            
+            // Add foreign keys separately with proper options
+            $table->foreign('user_id')
+                ->references('id')
+                ->on('users')
+                ->onDelete('cascade');
+                
+            $table->foreign('product_id')
+                ->references('id')
+                ->on('products')
+                ->onDelete('set null');
+            
+            // Add index for faster queries
+            $table->index(['user_id', 'created_at']);
         });
     }
 

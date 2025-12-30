@@ -13,6 +13,7 @@ class CartActivity extends Model
     protected $fillable = [
         'user_id',
         'product_id',
+        'product_name',
         'action',
         'quantity',
         'previous_quantity',

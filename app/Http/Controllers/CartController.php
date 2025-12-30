@@ -63,6 +63,7 @@ class CartController extends Controller
             CartActivity::create([
                 'user_id' => $request->user()->id,
                 'product_id' => $validated['product_id'],
+                'product_name' => $product->name,
                 'action' => 'updated',
                 'quantity' => $newQuantity,
                 'previous_quantity' => $previousQuantity,
@@ -82,6 +83,7 @@ class CartController extends Controller
         CartActivity::create([
             'user_id' => $request->user()->id,
             'product_id' => $validated['product_id'],
+            'product_name' => $product->name,
             'action' => 'added',
             'quantity' => $validated['quantity'],
         ]);
@@ -112,6 +114,7 @@ class CartController extends Controller
         CartActivity::create([
             'user_id' => $request->user()->id,
             'product_id' => $cartItem->product_id,
+            'product_name' => $cartItem->product->name,
             'action' => 'updated',
             'quantity' => $validated['quantity'],
             'previous_quantity' => $previousQuantity,
@@ -131,6 +134,7 @@ class CartController extends Controller
         CartActivity::create([
             'user_id' => $request->user()->id,
             'product_id' => $cartItem->product_id,
+            'product_name' => $cartItem->product->name,
             'action' => 'removed',
             'quantity' => 0,
             'previous_quantity' => $cartItem->quantity,
