@@ -27,6 +27,12 @@ const removeItem = (cartItemId) => {
         });
     }
 };
+
+const checkout = () => {
+    if (confirm('Proceed to checkout?')) {
+        router.post(route('checkout.store'));
+    }
+};
 </script>
 
 <template>
@@ -112,6 +118,7 @@ const removeItem = (cartItemId) => {
                                         Continue Shopping
                                     </a>
                                     <button
+                                        @click="checkout"
                                         class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded transition-colors"
                                     >
                                         Proceed to Checkout
