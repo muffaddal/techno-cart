@@ -1,10 +1,24 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 
 defineProps({
     products: Array,
 });
+
+const addToCart = (productId) => {
+    const form = useForm({
+        product_id: productId,
+        quantity: 1,
+    });
+
+    form.post(route('cart.store'), {
+        preserveScroll: true,
+        onSuccess: () => {
+            form.reset();
+        },
+    });
+};
 </script>
 
 <template>
@@ -58,6 +72,7 @@ defineProps({
                                         </span>
                                     </div>
                                     <button
+                                        @click="addToCart(product.id)"
                                         :disabled="product.stock_quantity === 0"
                                         class="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded transition-colors"
                                     >

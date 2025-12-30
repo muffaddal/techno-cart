@@ -45,6 +45,12 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Products
                                 </NavLink>
+                                <NavLink
+                                    :href="route('cart.index')"
+                                    :active="route().current('cart.index')"
+                                >
+                                    Cart
+                                </NavLink>
                             </div>
                         </div>
 
@@ -157,6 +163,12 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('products.index')"
                         >
                             Products
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('cart.index')"
+                            :active="route().current('cart.index')"
+                        >
+                            Cart
                         </ResponsiveNavLink>
                     </div>
 
