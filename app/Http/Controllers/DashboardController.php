@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendDailySalesReport;
+use App\Jobs\SendLowStockNotification;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -57,5 +59,40 @@ class DashboardController extends Controller
                 'orders' => $orders,
             ]);
         }
+    }
+    
+    public function sendDailySalesReport()
+    {
+        // Check if user is admin
+        if (!Auth::user()->is_admin) {
+            abort(403, 'Unauthorized action.');
+        }
+        
+        // Dispatch the job
+        SendDailySalesReport::dispatch();
+        
+        return redirect()->back()->with('success', 'Daily sales report has been queued and will be sent shortly!');
+    }
+    
+    public function sendLowStockNotification()
+    {
+        // Check if user is admin
+        if (!Auth::user()->is_admin) {
+            abort(403, 'Unauthorized action.');
+        }
+        
+        // Get low stock products
+        $lowStockProducts = Product::where('stock_quantity', '<=', 1)->get();
+        
+        if ($lowStockProducts->isEmpty()) {
+            return redirect()->back()->with('success', 'No low stock products found. No notification sent.');
+        }
+        
+        // Dispatch the job for each low stock product
+        foreach ($lowStockProducts as $product) {
+            SendLowStockNotification::dispatch($product);
+        }
+        
+        return redirect()->back()->with('success', 'Low stock notifications have been queued for ' . $lowStockProducts->count() . ' product(s)!');
     }
 }
