@@ -1,5 +1,7 @@
 <?php
 
+use App\Jobs\SendDailySalesReport;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         //
+    })
+    ->withSchedule(function (Schedule $schedule): void {
+        // Run daily sales report every evening at 6 PM
+        $schedule->job(new SendDailySalesReport)->dailyAt('18:00');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
