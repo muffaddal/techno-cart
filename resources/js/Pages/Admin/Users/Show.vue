@@ -6,6 +6,7 @@ defineProps({
     user: Object,
     cartItems: Array,
     orders: Array,
+    cartActivities: Array,
     stats: Object,
 });
 
@@ -27,6 +28,24 @@ const getStatusColor = (status) => {
         cancelled: 'bg-red-100 text-red-800',
     };
     return colors[status] || 'bg-gray-100 text-gray-800';
+};
+
+const getActionColor = (action) => {
+    const colors = {
+        added: 'bg-green-100 text-green-800',
+        updated: 'bg-blue-100 text-blue-800',
+        removed: 'bg-red-100 text-red-800',
+    };
+    return colors[action] || 'bg-gray-100 text-gray-800';
+};
+
+const getActionIcon = (action) => {
+    const icons = {
+        added: 'M12 4.5v15m7.5-7.5h-15',
+        updated: 'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99',
+        removed: 'M6 18L18 6M6 6l12 12',
+    };
+    return icons[action] || '';
 };
 </script>
 
@@ -173,6 +192,56 @@ const getStatusColor = (status) => {
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
                             </svg>
                             <p class="mt-2 text-sm text-gray-500">Cart is empty</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Activity Log -->
+                <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Cart Activity Log (Real-time)</h3>
+                        
+                        <div v-if="cartActivities.length > 0" class="space-y-3">
+                            <div v-for="activity in cartActivities" :key="activity.id" class="flex items-start space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div :class="getActionColor(activity.action)" class="w-8 h-8 rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" :d="getActionIcon(activity.action)" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">
+                                                <span class="capitalize">{{ activity.action }}</span> 
+                                                <span class="text-indigo-600">{{ activity.product.name }}</span>
+                                            </p>
+                                            <p class="text-xs text-gray-500 mt-1">
+                                                <span v-if="activity.action === 'added'">
+                                                    Added {{ activity.quantity }} item(s) to cart
+                                                </span>
+                                                <span v-else-if="activity.action === 'updated'">
+                                                    Updated quantity from {{ activity.previous_quantity }} to {{ activity.quantity }}
+                                                </span>
+                                                <span v-else-if="activity.action === 'removed'">
+                                                    Removed {{ activity.previous_quantity }} item(s) from cart
+                                                </span>
+                                            </p>
+                                        </div>
+                                        <span class="text-xs text-gray-400 whitespace-nowrap ml-2">
+                                            {{ formatDate(activity.created_at) }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div v-else class="text-center py-8">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <p class="mt-2 text-sm text-gray-500">No cart activity yet</p>
                         </div>
                     </div>
                 </div>

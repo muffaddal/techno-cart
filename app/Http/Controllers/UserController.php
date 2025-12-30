@@ -49,6 +49,13 @@ class UserController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
         
+        // Get user's cart activity log
+        $cartActivities = $user->cartActivities()
+            ->with('product')
+            ->orderBy('created_at', 'desc')
+            ->take(50)
+            ->get();
+        
         // Calculate total spent
         $totalSpent = $orders->sum('total_amount');
         
@@ -61,6 +68,7 @@ class UserController extends Controller
             'user' => $user,
             'cartItems' => $cartItems,
             'orders' => $orders,
+            'cartActivities' => $cartActivities,
             'stats' => [
                 'totalOrders' => $orders->count(),
                 'totalSpent' => number_format($totalSpent, 2),

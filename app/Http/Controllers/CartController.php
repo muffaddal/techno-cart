@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CartActivity;
 use App\Models\CartItem;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
@@ -55,7 +56,18 @@ class CartController extends Controller
                 return back()->with('error', 'Not enough stock available.');
             }
 
+            $previousQuantity = $cartItem->quantity;
             $cartItem->update(['quantity' => $newQuantity]);
+            
+            // Log activity
+            CartActivity::create([
+                'user_id' => $request->user()->id,
+                'product_id' => $validated['product_id'],
+                'action' => 'updated',
+                'quantity' => $newQuantity,
+                'previous_quantity' => $previousQuantity,
+            ]);
+            
             return back()->with('success', 'Cart updated successfully!');
         }
 
@@ -63,6 +75,14 @@ class CartController extends Controller
         CartItem::create([
             'user_id' => $request->user()->id,
             'product_id' => $validated['product_id'],
+            'quantity' => $validated['quantity'],
+        ]);
+
+        // Log activity
+        CartActivity::create([
+            'user_id' => $request->user()->id,
+            'product_id' => $validated['product_id'],
+            'action' => 'added',
             'quantity' => $validated['quantity'],
         ]);
 
@@ -85,7 +105,17 @@ class CartController extends Controller
             return back()->with('error', 'Not enough stock available.');
         }
 
+        $previousQuantity = $cartItem->quantity;
         $cartItem->update(['quantity' => $validated['quantity']]);
+
+        // Log activity
+        CartActivity::create([
+            'user_id' => $request->user()->id,
+            'product_id' => $cartItem->product_id,
+            'action' => 'updated',
+            'quantity' => $validated['quantity'],
+            'previous_quantity' => $previousQuantity,
+        ]);
 
         return back()->with('success', 'Cart updated successfully!');
     }
@@ -96,6 +126,15 @@ class CartController extends Controller
         if ($cartItem->user_id !== $request->user()->id) {
             abort(403);
         }
+
+        // Log activity before deleting
+        CartActivity::create([
+            'user_id' => $request->user()->id,
+            'product_id' => $cartItem->product_id,
+            'action' => 'removed',
+            'quantity' => 0,
+            'previous_quantity' => $cartItem->quantity,
+        ]);
 
         $cartItem->delete();
 
