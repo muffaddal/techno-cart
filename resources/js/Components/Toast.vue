@@ -20,7 +20,7 @@ const flash = computed(() => page.props.flash || {});
         >
             <div
                 v-if="flash.success"
-                class="max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden mb-4"
+                class="max-w-sm w-full min-w-[320px] bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden mb-4"
             >
                 <div class="p-4">
                     <div class="flex items-start">
@@ -39,7 +39,7 @@ const flash = computed(() => page.props.flash || {});
                                 />
                             </svg>
                         </div>
-                        <div class="ml-3 w-0 flex-1 pt-0.5">
+                        <div class="ml-3 flex-1 pt-0.5">
                             <p class="text-sm font-medium text-gray-900">Success!</p>
                             <p class="mt-1 text-sm text-gray-500">{{ flash.success }}</p>
                         </div>
@@ -59,7 +59,7 @@ const flash = computed(() => page.props.flash || {});
         >
             <div
                 v-if="flash.error"
-                class="max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden mb-4"
+                class="max-w-sm w-full min-w-[320px] bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden mb-4"
             >
                 <div class="p-4">
                     <div class="flex items-start">
@@ -78,7 +78,7 @@ const flash = computed(() => page.props.flash || {});
                                 />
                             </svg>
                         </div>
-                        <div class="ml-3 w-0 flex-1 pt-0.5">
+                        <div class="ml-3 flex-1 pt-0.5">
                             <p class="text-sm font-medium text-gray-900">Error!</p>
                             <p class="mt-1 text-sm text-gray-500">{{ flash.error }}</p>
                         </div>

@@ -1,22 +1,30 @@
 <script setup>
+import { ref } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import ProductModal from '@/Components/ProductModal.vue';
+import { Head, router } from '@inertiajs/vue3';
 
 defineProps({
     products: Array,
 });
 
-const addToCart = (productId) => {
-    const form = useForm({
-        product_id: productId,
-        quantity: 1,
-    });
+const selectedProduct = ref(null);
+const showModal = ref(false);
 
-    form.post(route('cart.store'), {
-        preserveScroll: true,
-        onSuccess: () => {
-            form.reset();
-        },
+const openProductModal = (product) => {
+    selectedProduct.value = product;
+    showModal.value = true;
+};
+
+const closeModal = () => {
+    showModal.value = false;
+    selectedProduct.value = null;
+};
+
+const addToCart = (product) => {
+    router.post('/cart', {
+        product_id: product.id,
+        quantity: 1,
     });
 };
 </script>
@@ -37,15 +45,19 @@ const addToCart = (productId) => {
                             <div
                                 v-for="product in products"
                                 :key="product.id"
-                                class="border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                                class="border rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                             >
                                 <img
                                     :src="product.image_url"
                                     :alt="product.name"
-                                    class="w-full h-48 object-cover"
+                                    @click="openProductModal(product)"
+                                    class="w-full h-48 object-cover cursor-pointer hover:opacity-90 transition-opacity"
                                 />
                                 <div class="p-4">
-                                    <h3 class="font-semibold text-lg text-gray-800 mb-2">
+                                    <h3
+                                        @click="openProductModal(product)"
+                                        class="font-semibold text-lg text-gray-800 mb-2 cursor-pointer hover:text-indigo-600 transition-colors"
+                                    >
                                         {{ product.name }}
                                     </h3>
                                     <p class="text-gray-600 text-sm mb-3 line-clamp-2">
@@ -72,9 +84,9 @@ const addToCart = (productId) => {
                                         </span>
                                     </div>
                                     <button
-                                        @click="addToCart(product.id)"
+                                        @click="addToCart(product)"
                                         :disabled="product.stock_quantity === 0"
-                                        class="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded transition-colors"
+                                        class="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 text-white font-semibold py-2 px-4 rounded-lg transition-colors"
                                     >
                                         {{ product.stock_quantity > 0 ? 'Add to Cart' : 'Out of Stock' }}
                                     </button>
@@ -89,5 +101,12 @@ const addToCart = (productId) => {
                 </div>
             </div>
         </div>
+
+        <!-- Product Modal -->
+        <ProductModal
+            :product="selectedProduct"
+            :show="showModal"
+            @close="closeModal"
+        />
     </AuthenticatedLayout>
 </template>
