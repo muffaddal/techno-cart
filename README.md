@@ -1,59 +1,285 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel E-commerce Shopping Cart
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-featured e-commerce shopping cart system built with Laravel 12, Vue.js 3 (Inertia.js), and Tailwind CSS.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **User Authentication** - Laravel Breeze with Vue.js/Inertia.js stack
+- **Product Catalog** - Browse products with stock availability indicators
+- **Shopping Cart** - Add, update, and remove items (stored in database per user)
+- **Checkout Process** - Complete order placement with automatic stock management
+- **Low Stock Notifications** - Automated email alerts when product stock reaches 1 unit
+- **Daily Sales Reports** - Scheduled email reports sent every evening at 6 PM
+- **Queue Jobs** - Asynchronous email processing using Laravel queues
+- **Responsive Design** - Mobile-friendly interface with Tailwind CSS
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** Laravel 12
+- **Frontend:** Vue.js 3 with Inertia.js
+- **Styling:** Tailwind CSS
+- **Database:** SQLite (default) / MySQL
+- **Email:** Mailtrap (for development)
+- **Queue:** Database driver
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.2 or higher
+- Composer
+- Node.js & NPM
+- SQLite or MySQL
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-## Laravel Sponsors
+### 1. Clone the Repository
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone <repository-url>
+cd laravel-ecommerce-cart
+```
 
-### Premium Partners
+### 2. Install Dependencies
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+# Install PHP dependencies
+composer install
 
-## Contributing
+# Install JavaScript dependencies
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Environment Configuration
 
-## Code of Conduct
+```bash
+# Copy the environment file
+cp .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Generate application key
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+### 4. Configure Database
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The project uses SQLite by default. No additional configuration needed.
+
+For MySQL, update your `.env` file:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database_name
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+```
+
+### 5. Configure Mailtrap
+
+Sign up for a free account at [Mailtrap.io](https://mailtrap.io) and update your `.env`:
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your_mailtrap_username
+MAIL_PASSWORD=your_mailtrap_password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS="admin@ecommerce.local"
+MAIL_FROM_NAME="Laravel E-commerce Cart"
+```
+
+### 6. Run Migrations and Seeders
+
+```bash
+# Run migrations
+php artisan migrate
+
+# Seed the database with sample data
+php artisan db:seed
+```
+
+This will create:
+- An admin user: `admin@ecommerce.local` (password: `password`)
+- A test user: `test@example.com` (password: `password`)
+- 18 sample products (some with low stock for testing)
+
+### 7. Build Frontend Assets
+
+```bash
+# For development
+npm run dev
+
+# For production
+npm run build
+```
+
+## Running the Application
+
+### Development Server
+
+```bash
+# Start Laravel development server
+php artisan serve
+```
+
+Visit `http://localhost:8000` in your browser.
+
+### Queue Worker
+
+To process email jobs, run the queue worker in a separate terminal:
+
+```bash
+php artisan queue:work
+```
+
+### Scheduler (Cron Jobs)
+
+For the daily sales report, you need to run the Laravel scheduler.
+
+**For development/testing:**
+```bash
+# This will keep the scheduler running
+php artisan schedule:work
+```
+
+**For production:**
+
+Add this to your crontab:
+```bash
+* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+## Usage
+
+### User Accounts
+
+**Admin User:**
+- Email: `admin@ecommerce.local`
+- Password: `password`
+- Receives low stock alerts and daily sales reports
+
+**Test User:**
+- Email: `test@example.com`
+- Password: `password`
+
+### Testing Features
+
+1. **Shopping Flow:**
+   - Register/Login
+   - Browse Products page
+   - Add items to cart
+   - Update quantities
+   - Proceed to checkout
+
+2. **Low Stock Alert:**
+   - Products with stock quantity of 1 will trigger email alerts after checkout
+   - Check your Mailtrap inbox for the notification
+
+3. **Daily Sales Report:**
+   - Manually trigger: `php artisan schedule:run`
+   - Or wait until 6 PM for automatic execution
+   - Report includes all orders created today
+
+## Project Structure
+
+```
+app/
+├── Http/Controllers/
+│   ├── CartController.php        # Cart CRUD operations
+│   ├── CheckoutController.php    # Order processing
+│   └── ProductController.php     # Product listing
+├── Jobs/
+│   ├── SendLowStockNotification.php    # Low stock email job
+│   └── SendDailySalesReport.php        # Daily report job
+├── Mail/
+│   ├── LowStockAlert.php          # Low stock email
+│   └── DailySalesReport.php       # Daily report email
+└── Models/
+    ├── User.php
+    ├── Product.php
+    ├── CartItem.php
+    ├── Order.php
+    └── OrderItem.php
+
+database/
+├── migrations/                # All database migrations
+└── seeders/
+    ├── DatabaseSeeder.php
+    └── ProductSeeder.php      # Sample products
+
+resources/
+├── js/
+│   └── Pages/
+│       ├── Products/Index.vue  # Product listing
+│       ├── Cart/Index.vue      # Shopping cart
+│       └── Checkout/Success.vue # Order confirmation
+└── views/emails/               # Email templates
+```
+
+## Key Functionality
+
+### Shopping Cart
+
+- **Database-Persisted:** Cart items are stored in the database and tied to authenticated users
+- **Stock Validation:** Prevents adding more items than available stock
+- **Real-time Updates:** Quantities update immediately with stock checking
+
+### Order Processing
+
+- **Atomic Transactions:** Uses database transactions to ensure data integrity
+- **Stock Management:** Automatically reduces product stock after order placement
+- **Price Snapshots:** Stores price at time of purchase in order items
+
+### Email Notifications
+
+**Low Stock Alert:**
+- Triggered when product stock ≤ 1 after order
+- Sent asynchronously via queue
+- Includes product details and current stock
+
+**Daily Sales Report:**
+- Scheduled for 6 PM daily
+- Includes all orders from current day
+- Shows order details, customer info, and totals
+
+## Testing Email Functionality
+
+1. Ensure queue worker is running: `php artisan queue:work`
+2. Complete a checkout with a low-stock product
+3. Check Mailtrap inbox for low stock alert
+4. Manually trigger daily report: `php artisan schedule:run`
+5. Check Mailtrap for sales report
+
+## Laravel Best Practices Followed
+
+- ✅ Thin controllers with business logic in models
+- ✅ Database transactions for critical operations
+- ✅ Queue jobs for asynchronous tasks
+- ✅ Form validation and request classes
+- ✅ Eloquent relationships and eager loading
+- ✅ Route protection with middleware
+- ✅ Environment-based configuration
+- ✅ Migration-based schema management
+- ✅ Factory and seeder patterns
+
+## Git Commit History
+
+This project was developed with step-by-step commits showcasing the development process:
+
+1. Initial Laravel setup with Breeze Vue stack
+2. Database migrations (products, cart, orders)
+3. Models and relationships
+4. Product seeders
+5. Product listing page
+6. Shopping cart functionality
+7. Checkout process
+8. Low stock notification system
+9. Daily sales report scheduler
+10. Mailtrap configuration and documentation
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Support
+
+For issues or questions, please create an issue in the repository.
