@@ -59,9 +59,9 @@ defineProps({
                     <Link
                         v-if="canLogin"
                         :href="route('login')"
-                        class="group relative px-8 py-4 bg-white text-indigo-600 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 w-64"
+                        class="group relative px-8 py-4 bg-white text-indigo-600 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 w-64 overflow-hidden"
                     >
-                        <span class="relative z-10">Sign In</span>
+                        <span class="relative z-10 group-hover:opacity-0 transition-opacity duration-300">Sign In</span>
                         <div class="absolute inset-0 bg-gradient-to-r from-yellow-200 to-pink-200 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         <span class="absolute inset-0 flex items-center justify-center text-indigo-900 font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             Let's Go! →
