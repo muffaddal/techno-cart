@@ -123,13 +123,28 @@ php artisan serve
 
 Visit `http://localhost:8000` in your browser.
 
-### Queue Worker
+### Queue Worker (Optional)
 
-To process email jobs, run the queue worker in a separate terminal:
+**Option 1: Synchronous Queue (Recommended for Testing)**
 
-```bash
-php artisan queue:work
-```
+By default, the `.env.example` uses `QUEUE_CONNECTION=sync`, which processes jobs immediately without needing a queue worker. This is the easiest setup for development and testing.
+
+**Option 2: Database Queue (Requires SQLite PDO Extension)**
+
+If you want to use the database queue driver:
+
+1. Update `.env`:
+   ```env
+   QUEUE_CONNECTION=database
+   CACHE_STORE=database
+   ```
+
+2. Ensure SQLite PDO extension is enabled in your `php.ini`
+
+3. Run the queue worker in a separate terminal:
+   ```bash
+   php artisan queue:work
+   ```
 
 ### Scheduler (Cron Jobs)
 
@@ -243,11 +258,46 @@ resources/
 
 ## Testing Email Functionality
 
-1. Ensure queue worker is running: `php artisan queue:work`
-2. Complete a checkout with a low-stock product
-3. Check Mailtrap inbox for low stock alert
-4. Manually trigger daily report: `php artisan schedule:run`
-5. Check Mailtrap for sales report
+### Method 1: Using Admin Dashboard Buttons (Easiest!)
+
+1. Login as admin: `admin@ecommerce.local` (password: `password`)
+2. Go to the Dashboard
+3. In the "Admin Actions" section, click:
+   - **"Send Daily Sales Report"** - Sends a report of today's orders
+   - **"Send Low Stock Notification"** - Sends alerts for products with stock ≤ 1
+4. Check your Mailtrap inbox for the emails
+
+**Note:** With `QUEUE_CONNECTION=sync` (default), emails send immediately. No queue worker needed!
+
+### Method 2: Testing Through Shopping Flow
+
+1. **Low Stock Alert:**
+   - Complete a checkout with a product that has stock quantity of 1
+   - After checkout, check Mailtrap inbox for low stock alert
+   - Email sent to: `admin@ecommerce.local`
+
+2. **Daily Sales Report:**
+   - Create some orders during the day
+   - Manually trigger: `php artisan schedule:run`
+   - Or wait until 6 PM for automatic execution
+   - Check Mailtrap for sales report
+
+### Troubleshooting Queue Issues
+
+If you see "could not find driver" error:
+
+1. **Solution 1 (Recommended):** Use sync driver
+   ```env
+   QUEUE_CONNECTION=sync
+   CACHE_STORE=file
+   ```
+
+2. **Solution 2:** Enable SQLite PDO in `php.ini`:
+   ```ini
+   extension=pdo_sqlite
+   extension=sqlite3
+   ```
+   Then restart your web server.
 
 ## Laravel Best Practices Followed
 
