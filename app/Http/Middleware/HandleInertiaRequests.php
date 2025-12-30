@@ -34,6 +34,13 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'flash' => [
+                'success' => $request->session()->get('success'),
+                'error' => $request->session()->get('error'),
+            ],
+            'cartCount' => $request->user() 
+                ? $request->user()->cartItems()->sum('quantity') 
+                : 0,
         ];
     }
 }

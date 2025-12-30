@@ -1,13 +1,16 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
-import { Link } from '@inertiajs/vue3';
+import Toast from '@/Components/Toast.vue';
+import { Link, usePage } from '@inertiajs/vue3';
 
 const showingNavigationDropdown = ref(false);
+const page = usePage();
+const cartCount = computed(() => page.props.cartCount || 0);
 </script>
 
 <template>
@@ -48,8 +51,15 @@ const showingNavigationDropdown = ref(false);
                                 <NavLink
                                     :href="route('cart.index')"
                                     :active="route().current('cart.index')"
+                                    class="relative"
                                 >
                                     Cart
+                                    <span
+                                        v-if="cartCount > 0"
+                                        class="absolute -top-1 -right-2 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 bg-red-600 rounded-full"
+                                    >
+                                        {{ cartCount }}
+                                    </span>
                                 </NavLink>
                             </div>
                         </div>
@@ -167,8 +177,17 @@ const showingNavigationDropdown = ref(false);
                         <ResponsiveNavLink
                             :href="route('cart.index')"
                             :active="route().current('cart.index')"
+                            class="relative"
                         >
-                            Cart
+                            <span class="inline-flex items-center">
+                                Cart
+                                <span
+                                    v-if="cartCount > 0"
+                                    class="ml-2 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-600 rounded-full"
+                                >
+                                    {{ cartCount }}
+                                </span>
+                            </span>
                         </ResponsiveNavLink>
                     </div>
 
@@ -218,5 +237,8 @@ const showingNavigationDropdown = ref(false);
                 <slot />
             </main>
         </div>
+
+        <!-- Toast Notifications -->
+        <Toast />
     </div>
 </template>
