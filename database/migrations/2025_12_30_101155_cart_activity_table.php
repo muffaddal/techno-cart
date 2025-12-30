@@ -20,18 +20,18 @@ return new class extends Migration
             $table->integer('quantity')->nullable();
             $table->integer('previous_quantity')->nullable();
             $table->timestamps();
-            
+
             // Add foreign keys separately with proper options
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
                 ->onDelete('cascade');
-                
+
             $table->foreign('product_id')
                 ->references('id')
                 ->on('products')
                 ->onDelete('set null');
-            
+
             // Add index for faster queries
             $table->index(['user_id', 'created_at']);
         });
